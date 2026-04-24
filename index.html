@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Growth Agency | Digital Marketing for Small Businesses</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* NAV */
+        nav {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+        .nav-cta {
+            padding: 12px 24px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 100px 0 80px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #fff;
+        }
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-subtitle {
+            font-size: 22px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 40px;
+            background: #fff;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .hero-trust {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* SERVICES */
+        .services {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+        .section-header p {
+            font-size: 18px;
+            color: #64748b;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #1e3a8a;
+        }
+        .service-card p {
+            color: #64748b;
+            font-size: 16px;
+        }
+        
+        /* WHY US */
+        .why-us {
+            padding: 80px 0;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+        .why-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .why-content p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+        .why-list {
+            list-style: none;
+        }
+        .why-list li {
+            padding: 12px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .why-list li:before {
+            content: "✓";
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        /* PROCESS */
+        .process {
+            padding: 80px 0;
+            background: #1e3a8a;
+            color: #fff;
+        }
+        .process .section-header h2,
+        .process .section-header p {
+            color: #fff;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .process-step {
+            text-align: center;
+            padding: 30px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        .process-step h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .process-step p {
+            opacity: 0.8;
+            font-size: 16px;
+        }
+        
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: #475569;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+        .testimonial-business {
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        /* CTA SECTION */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
+            color: #fff;
+        }
+        .cta-section h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: #fff;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        /* FOOTER */
+        footer {
+            padding: 40px 0;
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .services-grid,
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">LocalGrowth</div>
+            <a href="#book" class="nav-cta">Book Free Consultation</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>We Help Local Businesses Get More Customers</h1>
+            <p class="hero-subtitle">Full-service digital marketing agency specializing in local SEO, Google Business optimization, paid advertising, and reputation management for small businesses.</p>
+            <a href="#book" class="hero-cta">Book Your Free Strategy Call</a>
+            <p class="hero-trust">Trusted by 200+ local businesses • No contracts • Results in 30 days</p>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Services That Drive Growth</h2>
+                <p>Everything your business needs to attract, convert, and retain more customers</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Local SEO</h3>
+                    <p>Rank higher in Google Maps and local search results. We optimize your Google Business Profile, build local citations, and create location-specific content that brings nearby customers to your door.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Reputation Management</h3>
+                    <p>Build and protect your online reputation. We help you generate more 5-star reviews, respond to customer feedback, and showcase testimonials that convert browsers into buyers.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Social Media Management</h3>
+                    <p>Stay top-of-mind with your community. We create and post engaging content, manage your accounts, and run targeted social ad campaigns that drive local awareness and sales.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3>Google & Facebook Ads</h3>
+                    <p>Get immediate results with paid advertising. We create, manage, and optimize high-converting ad campaigns that put your business in front of customers actively searching for your services.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Website Design</h3>
+                    <p>Convert visitors into customers with a professional, mobile-optimized website. Fast loading, SEO-friendly, and designed to generate leads and appointment bookings.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✉️</div>
+                    <h3>Email Marketing</h3>
+                    <p>Stay connected with past customers and nurture leads. Automated email sequences, newsletters, and promotional campaigns that drive repeat business and referrals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="why-grid">
+                <div class="why-content">
+                    <h2>Why Local Businesses Choose Us</h2>
+                    <p>We're not just another agency. We specialize in helping local businesses compete and win in their markets.</p>
+                    <ul class="why-list">
+                        <li>Local market expertise</li>
+                        <li>No long-term contracts</li>
+                        <li>Transparent monthly reporting</li>
+                        <li>Dedicated account manager</li>
+                        <li>Proven results in 30 days</li>
+                        <li>Affordable small business pricing</li>
+                    </ul>
+                </div>
+                <div class="why-stats">
+                    <div class="services-grid" style="grid-template-columns: 1fr 1fr;">
+                        <div class="service-card" style="text-align: center;">
+                            <div style="font-size: 48px; font-weight: 800; color: #2563eb;">200+</div>
+                            <p>Local Clients Served</p>
+                        </div>
+                        <div class="service-card" style="text-align: center;">
+                            <div style="font-size: 48px; font-weight: 800; color: #2563eb;">94%</div>
+                            <p>Client Retention Rate</p>
+                        </div>
+                        <div class="service-card" style="text-align: center;">
+                            <div style="font-size: 48px; font-weight: 800; color: #2563eb;">3x</div>
+                            <p>Average ROI Increase</p>
+                        </div>
+                        <div class="service-card" style="text-align: center;">
+                            <div style="font-size: 48px; font-weight: 800; color: #2563eb;">30</div>
+                            <p>Days to First Results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Work</h2>
+                <p>Simple, proven process to grow your business</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Discovery Call</h3>
+                    <p>We learn about your business, goals, and current marketing challenges</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>Strategy</h3>
+                    <p>We create a customized marketing plan tailored to your market and budget</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Execution</h3>
+                    <p>Our team implements the strategy while you focus on running your business</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Optimize</h3>
+                    <p>We track results, refine tactics, and scale what works to maximize ROI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Real results for real local businesses</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Within 60 days, we went from 3 reviews to 47 five-star reviews. Our phone rings twice as much now. Best investment we've made."</p>
+                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <div class="testimonial-business">Mitchell's Auto Repair</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"They redesigned our website and started running Google Ads. We're getting 15-20 new leads every week now. Game changer."</p>
+                    <div class="testimonial-author">Mike Rodriguez</div>
+                    <div class="testimonial-business">Rodriguez Landscaping</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Finally an agency that understands small business budgets. We're ranking #1 for 'plumber near me' and our calendar is fully booked."</p>
+                    <div class="testimonial-author">David Chen</div>
+                    <div class="testimonial-business">Chen Plumbing Services</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="book">
+        <div class="container">
+            <h2>Ready to Grow Your Business?</h2>
+            <p>Book your free 30-minute strategy call. We'll audit your current marketing and show you exactly how to get more customers.</p>
+            <a href="https://calendly.com" class="cta-button" target="_blank">Book Your Free Call Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 LocalGrowth Agency. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
